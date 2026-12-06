@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="120">
+<meta name="robots" content="noindex,nofollow">
+<title>Helium – napoved polnjenja in praznjenja hranilnikov (12 h)</title>
+<style>
+.viz-root{color-scheme:light;--surface-1:#fcfcfb;--surface-2:#f3f2ef;--text-primary:#0b0b0b;--text-secondary:#52514e;--text-muted:#7a7974;--grid:#e4e3df;--axis:#b9b8b2;
+ --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--s5:#e87ba4;--now:#0b0b0b;}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--surface-1:#1a1a19;--surface-2:#242422;--text-primary:#f0efec;--text-secondary:#c3c2b7;--text-muted:#94938b;--grid:#2f2f2c;--axis:#55544f;
+ --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181;--now:#f0efec;}}
+:root[data-theme="dark"] .viz-root{color-scheme:dark;--surface-1:#1a1a19;--surface-2:#242422;--text-primary:#f0efec;--text-secondary:#c3c2b7;--text-muted:#94938b;--grid:#2f2f2c;--axis:#55544f;
+ --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181;--now:#f0efec;}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.viz-root{background:var(--surface-1);color:var(--text-primary);padding:20px 22px 28px;min-height:100vh;box-sizing:border-box}
+h1{font-size:19px;margin:0 0 4px;font-weight:600}
+.sub{color:var(--text-secondary);font-size:13px;margin-bottom:16px}
+.tiles{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.tile{background:var(--surface-2);border-radius:10px;padding:10px 14px;min-width:150px}
+.tile .v{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.tile .l{font-size:12px;color:var(--text-secondary)}
+.panel{position:relative;margin-bottom:6px}
+.ptitle{font-size:13px;color:var(--text-secondary);margin:6px 0 2px 58px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--text-secondary);margin:0 0 2px 58px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+.ln{width:16px;height:2px;display:inline-block}
+svg{display:block;width:100%;overflow:visible}
+svg text{fill:var(--text-muted);font-size:11px;font-variant-numeric:tabular-nums}
+.tip{position:fixed;pointer-events:none;background:var(--surface-1);border:1px solid var(--axis);border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.5;box-shadow:0 4px 14px #0003;display:none;z-index:5;color:var(--text-primary);white-space:nowrap}
+.tip b{font-weight:600}
+details{margin-top:18px;font-size:12px;color:var(--text-secondary)}
+table{border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums}
+td,th{padding:3px 8px;border-bottom:1px solid var(--grid);text-align:right}
+th{color:var(--text-secondary);font-weight:500}
+</style>
+</head>
+<body>
+<div class="viz-root">
+<h1>Helium – napoved polnjenja in praznjenja hranilnikov (12 h)</h1>
+<div class="sub" id="sub"></div>
+<div class="tiles" id="tiles"></div>
+<div id="charts"></div>
+<details><summary>Tabela intervalov</summary><div id="tbl"></div></details>
+<div class="tip" id="tip"></div>
+</div>
+<script>
+const D = {"points": [{"t": "06. 12. 17:15", "label": "", "battery": 0.0, "charge": 0.0, "discharge": 0.0, "soc": 28.4, "pv": 0.0, "load": 69.0, "import": 69.0, "export": 0.0, "spot": 33.3, "actual": null}, {"t": "06. 12. 17:30", "label": "", "battery": 0.0, "charge": 0.0, "discharge": 0.0, "soc": 28.4, "pv": 0.0, "load": 67.8, "import": 67.8, "export": 0.0, "spot": 33.18, "actual": null}, {"t": "06. 12. 17:45", "label": "", "battery": 0.0, "charge": 0.0, "discharge": 0.0, "soc": 28.4, "pv": 0.0, "load": 69.4, "import": 69.4, "export": 0.0, "spot": 33.32, "actual": null}, {"t": "06. 12. 18:00", "label": "18:00", "battery": 0.0, "charge": 0.0, "discharge": 0.0, "soc": 28.4, "pv": 0.0, "load": 70.6, "import": 70.6, "export": 0.0, "spot": 32.51, "actual": null}, {"t": "06. 12. 18:15", "label": "", "battery": 0.0, "charge": 0.0, "discharge": 0.0, "soc": 28.4, "pv": 0.0, "load": 69.2, "import": 69.2, "export": 0.0, "spot": 32.42, "actual": null}, {"t": "06. 12. 18:30", "label": "", "battery": 0.0, "charge": 0.0, "discharge": 0.0, "soc": 28.4, "pv": 0.0, "load": 66.6, "import": 66.6, "export": 0.0, "spot": 32.36, "actual": null}, {"t": "06. 12. 18:45", "label": "", "battery": 0.0, "charge": 0.0, "discharge": 0.0, "soc": 28.4, "pv": 0.0, "load": 65.0, "import": 65.0, "export": 0.0, "spot": 32.31, "actual": null}, {"t": "06. 12. 19:00", "label": "", "battery": 0.0, "charge": 0.0, "discharge": 0.0, "soc": 28.4, "pv": 0.0, "load": 65.4, "import": 65.4, "export": 0.0, "spot": 33.09, "actual": null}, {"t": "06. 12. 19:15", "label": "", "battery": 0.0, "charge": 0.0, "discharge": 0.0, "soc": 28.4, "pv": 0.0, "load": 68.4, "import": 68.4, "export": 0.0, "spot": 32.69, "actual": null}, {"t": "06. 12. 19:30", "label": "", "battery": 0.0, "charge": 0.0, "discharge": 0.0, "soc": 28.4, "pv": 0.0, "load": 66.2, "import": 66.2, "export": 0.0, "spot": 32.57, "actual": null}, {"t": "06. 12. 19:45", "label": "", "battery": 0.0, "charge": 0.0, "discharge": 0.0, "soc": 28.4, "pv": 0.0, "load": 67.0, "import": 67.0, "export": 0.0, "spot": 33.77, "actual": null}, {"t": "06. 12. 20:00", "label": "20:00", "battery": 0.0, "charge": 0.0, "discharge": 0.0, "soc": 28.4, "pv": 0.0, "load": 65.8, "import": 65.8, "export": 0.0, "spot": 34.35, "actual": null}, {"t": "06. 12. 20:15", "label": "", "battery": 0.0, "charge": 0.0, "discharge": 0.0, "soc": 28.4, "pv": 0.0, "load": 73.2, "import": 73.2, "export": 0.0, "spot": 33.96, "actual": null}, {"t": "06. 12. 20:30", "label": "", "battery": 0.0, "charge": 0.0, "discharge": 0.0, "soc": 28.4, "pv": 0.0, "load": 72.0, "import": 72.0, "export": 0.0, "spot": 32.76, "actual": null}, {"t": "06. 12. 20:45", "label": "", "battery": 0.0, "charge": 0.0, "discharge": 0.0, "soc": 28.4, "pv": 0.0, "load": 72.0, "import": 72.0, "export": 0.0, "spot": 31.6, "actual": null}, {"t": "06. 12. 21:00", "label": "", "battery": 0.0, "charge": 0.0, "discharge": 0.0, "soc": 28.4, "pv": 0.0, "load": 66.6, "import": 66.6, "export": 0.0, "spot": 31.93, "actual": null}, {"t": "06. 12. 21:15", "label": "", "battery": 0.0, "charge": 0.0, "discharge": 0.0, "soc": 28.4, "pv": 0.0, "load": 67.6, "import": 67.6, "export": 0.0, "spot": 31.28, "actual": null}, {"t": "06. 12. 21:30", "label": "", "battery": 0.0, "charge": 0.0, "discharge": 0.0, "soc": 28.4, "pv": 0.0, "load": 70.2, "import": 70.2, "export": 0.0, "spot": 28.78, "actual": null}, {"t": "06. 12. 21:45", "label": "", "battery": 0.0, "charge": 0.0, "discharge": 0.0, "soc": 28.4, "pv": 0.0, "load": 68.0, "import": 68.0, "export": 0.0, "spot": 27.5, "actual": null}, {"t": "06. 12. 22:00", "label": "22:00", "battery": 0.0, "charge": 0.0, "discharge": 0.0, "soc": 28.4, "pv": 0.0, "load": 65.8, "import": 65.8, "export": 0.0, "spot": 31.08, "actual": null}, {"t": "06. 12. 22:15", "label": "", "battery": 0.0, "charge": 0.0, "discharge": 0.0, "soc": 28.4, "pv": 0.0, "load": 68.2, "import": 68.2, "export": 0.0, "spot": 29.21, "actual": null}, {"t": "06. 12. 22:30", "label": "", "battery": 0.0, "charge": 0.0, "discharge": 0.0, "soc": 28.4, "pv": 0.0, "load": 68.0, "import": 68.0, "export": 0.0, "spot": 27.19, "actual": null}, {"t": "06. 12. 22:45", "label": "", "battery": 350.0, "charge": 350.0, "discharge": 0.0, "soc": 33.2, "pv": 0.0, "load": 66.0, "import": 416.0, "export": 0.0, "spot": 26.0, "actual": null}, {"t": "06. 12. 23:00", "label": "", "battery": 0.0, "charge": 0.0, "discharge": 0.0, "soc": 33.2, "pv": 0.0, "load": 65.6, "import": 65.6, "export": 0.0, "spot": 29.36, "actual": null}, {"t": "06. 12. 23:15", "label": "", "battery": 0.0, "charge": 0.0, "discharge": 0.0, "soc": 33.2, "pv": 0.0, "load": 65.2, "import": 65.2, "export": 0.0, "spot": 26.53, "actual": null}, {"t": "06. 12. 23:30", "label": "", "battery": 350.0, "charge": 350.0, "discharge": 0.0, "soc": 38.1, "pv": 0.0, "load": 63.8, "import": 413.8, "export": 0.0, "spot": 25.46, "actual": null}, {"t": "06. 12. 23:45", "label": "", "battery": 350.0, "charge": 350.0, "discharge": 0.0, "soc": 42.9, "pv": 0.0, "load": 63.2, "import": 413.2, "export": 0.0, "spot": 24.9, "actual": null}, {"t": "07. 12. 00:00", "label": "07. 12.", "battery": 350.0, "charge": 350.0, "discharge": 0.0, "soc": 47.8, "pv": 0.0, "load": 66.8, "import": 416.8, "export": 0.0, "spot": 26.53, "actual": null}, {"t": "07. 12. 00:15", "label": "", "battery": 350.0, "charge": 350.0, "discharge": 0.0, "soc": 52.7, "pv": 0.0, "load": 66.8, "import": 416.8, "export": 0.0, "spot": 26.42, "actual": null}, {"t": "07. 12. 00:30", "label": "", "battery": 350.0, "charge": 350.0, "discharge": 0.0, "soc": 57.5, "pv": 0.0, "load": 68.6, "import": 418.6, "export": 0.0, "spot": 25.46, "actual": null}, {"t": "07. 12. 00:45", "label": "", "battery": 0.0, "charge": 0.0, "discharge": 0.0, "soc": 57.5, "pv": 0.0, "load": 67.2, "import": 67.2, "export": 0.0, "spot": 27.23, "actual": null}, {"t": "07. 12. 01:00", "label": "", "battery": 350.0, "charge": 350.0, "discharge": 0.0, "soc": 62.4, "pv": 0.0, "load": 69.4, "import": 419.4, "export": 0.0, "spot": 25.89, "actual": null}, {"t": "07. 12. 01:15", "label": "", "battery": 350.0, "charge": 350.0, "discharge": 0.0, "soc": 67.2, "pv": 0.0, "load": 68.6, "import": 418.6, "export": 0.0, "spot": 25.29, "actual": null}, {"t": "07. 12. 01:30", "label": "", "battery": 350.0, "charge": 350.0, "discharge": 0.0, "soc": 72.1, "pv": 0.0, "load": 70.0, "import": 420.0, "export": 0.0, "spot": 26.52, "actual": null}, {"t": "07. 12. 01:45", "label": "", "battery": 0.0, "charge": 0.0, "discharge": 0.0, "soc": 72.1, "pv": 0.0, "load": 72.4, "import": 72.4, "export": 0.0, "spot": 26.77, "actual": null}, {"t": "07. 12. 02:00", "label": "02:00", "battery": 350.0, "charge": 350.0, "discharge": 0.0, "soc": 77.0, "pv": 0.0, "load": 73.2, "import": 423.2, "export": 0.0, "spot": 25.52, "actual": null}, {"t": "07. 12. 02:15", "label": "", "battery": 0.0, "charge": 0.0, "discharge": 0.0, "soc": 77.0, "pv": 0.0, "load": 74.6, "import": 74.6, "export": 0.0, "spot": 27.02, "actual": null}, {"t": "07. 12. 02:30", "label": "", "battery": 350.0, "charge": 350.0, "discharge": 0.0, "soc": 81.8, "pv": 0.0, "load": 72.8, "import": 422.8, "export": 0.0, "spot": 25.5, "actual": null}, {"t": "07. 12. 02:45", "label": "", "battery": 0.0, "charge": 0.0, "discharge": 0.0, "soc": 81.8, "pv": 0.0, "load": 71.6, "import": 71.6, "export": 0.0, "spot": 27.07, "actual": null}, {"t": "07. 12. 03:00", "label": "", "battery": 200.0, "charge": 200.0, "discharge": 0.0, "soc": 84.6, "pv": 0.0, "load": 70.8, "import": 270.8, "export": 0.0, "spot": 26.58, "actual": null}, {"t": "07. 12. 03:15", "label": "", "battery": 0.0, "charge": 0.0, "discharge": 0.0, "soc": 84.6, "pv": 0.0, "load": 74.4, "import": 74.4, "export": 0.0, "spot": 27.05, "actual": null}, {"t": "07. 12. 03:30", "label": "", "battery": 350.0, "charge": 350.0, "discharge": 0.0, "soc": 89.5, "pv": 0.0, "load": 75.2, "import": 425.2, "export": 0.0, "spot": 25.85, "actual": null}, {"t": "07. 12. 03:45", "label": "", "battery": 0.0, "charge": 0.0, "discharge": 0.0, "soc": 89.5, "pv": 0.0, "load": 77.8, "import": 77.8, "export": 0.0, "spot": 27.45, "actual": null}, {"t": "07. 12. 04:00", "label": "04:00", "battery": 350.0, "charge": 350.0, "discharge": 0.0, "soc": 94.3, "pv": 0.0, "load": 75.8, "import": 425.8, "export": 0.0, "spot": 24.91, "actual": null}, {"t": "07. 12. 04:15", "label": "", "battery": 350.0, "charge": 350.0, "discharge": 0.0, "soc": 99.2, "pv": 0.0, "load": 74.8, "import": 424.8, "export": 0.0, "spot": 25.37, "actual": null}, {"t": "07. 12. 04:30", "label": "", "battery": 0.0, "charge": 0.0, "discharge": 0.0, "soc": 99.2, "pv": 0.0, "load": 79.8, "import": 79.8, "export": 0.0, "spot": 28.91, "actual": null}, {"t": "07. 12. 04:45", "label": "", "battery": 0.0, "charge": 0.0, "discharge": 0.0, "soc": 99.2, "pv": 0.0, "load": 82.6, "import": 82.6, "export": 0.0, "spot": 27.48, "actual": null}, {"t": "07. 12. 05:00", "label": "", "battery": 50.0, "charge": 50.0, "discharge": 0.0, "soc": 99.9, "pv": 0.0, "load": 83.0, "import": 133.0, "export": 0.0, "spot": 26.72, "actual": null}], "subtitle": "Posodobljeno 06. 12. 2026 17:15 · napoved, osvežuje se vsakih 15 min", "tiles": [{"v": "28 % → 100 %", "l": "napolnjenost zdaj → čez 12 h"}, {"v": "1.288 kWh", "l": "polnjenje hranilnikov, 12 h"}, {"v": "-0 kWh", "l": "praznjenje hranilnikov, 12 h"}, {"v": "0 kWh", "l": "izvoz v omrežje, 12 h"}], "now_index": 0, "javno": true, "link": ["index.html", "prikaz za 24 ur"]};
+const css = n => getComputedStyle(document.querySelector('.viz-root')).getPropertyValue(n).trim();
+const fmt = (v, d=0) => v==null ? '–' : Number(v).toLocaleString('sl-SI',{minimumFractionDigits:d,maximumFractionDigits:d});
+const P = D.points, N = P.length;
+document.getElementById('sub').textContent = D.subtitle;
+if (D.link) { const a = document.createElement('a'); a.href = D.link[0]; a.textContent = ' · ' + D.link[1]; a.style.color = 'inherit'; document.getElementById('sub').appendChild(a); }
+document.getElementById('tiles').innerHTML = D.tiles.map(t => `<div class="tile"><div class="v">${t.v}</div><div class="l">${t.l}</div></div>`).join('');
+const W = 1100, L = 58, R = 16, PW = W - L - R, bw = PW / N;
+const xs = i => L + i * bw;
+const label = i => P[i].t;
+function panel(title, h, series, yfmt, unit, zeroLine) {
+  const box = document.createElement('div'); box.className = 'panel';
+  box.innerHTML = `<div class="ptitle">${title}</div><div class="legend">${series.map(s => `<span><i class="${s.type==='bar'?'sw':'ln'}" style="background:var(${s.color})"></i>${s.name}</span>`).join('')}</div>`;
+  let lo = Infinity, hi = -Infinity;
+  series.forEach(s => P.forEach(p => { const v = p[s.key]; if (v != null) { lo = Math.min(lo, v); hi = Math.max(hi, v); } }));
+  if (zeroLine) { lo = Math.min(lo, 0); hi = Math.max(hi, 0); }
+  if (s_fixed[title]) { [lo, hi] = s_fixed[title]; }
+  if (hi - lo < 1e-9) { hi = lo + 1; }
+  const pad = (hi - lo) * 0.06; lo -= zeroLine && lo >= 0 ? 0 : pad; hi += pad;
+  const top = 8, bot = 22, ph = h - top - bot, y = v => top + (hi - v) / (hi - lo) * ph;
+  const ticks = []; const step = niceStep((hi - lo) / 4); for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) ticks.push(v);
+  let g = `<svg viewBox="0 0 ${W} ${h}" role="img" aria-label="${title}">`;
+  ticks.forEach(v => { g += `<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${css('--grid')}" stroke-width="1"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${yfmt(v)}</text>`; });
+  if (zeroLine) g += `<line x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}" stroke="${css('--axis')}" stroke-width="1"/>`;
+  P.forEach((p, i) => { if (p.label) g += `<text x="${xs(i)}" y="${h-6}" text-anchor="middle">${p.label}</text>`; });
+  series.filter(s => s.type === 'bar').forEach(s => P.forEach((p, i) => {
+    const v = p[s.key]; if (!v) return;
+    const x = xs(i) + 1, w = Math.max(1, bw - 2), y0 = y(0), y1 = y(v), r = Math.min(4, w / 2, Math.abs(y1 - y0));
+    const yt = Math.min(y0, y1), hh = Math.abs(y1 - y0);
+    g += v > 0 ? `<path d="M${x},${y0} V${yt + r} Q${x},${yt} ${x + r},${yt} H${x + w - r} Q${x + w},${yt} ${x + w},${yt + r} V${y0} Z" fill="${css(s.color)}"/>`
+               : `<path d="M${x},${y0} V${yt + hh - r} Q${x},${yt + hh} ${x + r},${yt + hh} H${x + w - r} Q${x + w},${yt + hh} ${x + w},${yt + hh - r} V${y0} Z" fill="${css(s.color)}"/>`;
+  }));
+  series.filter(s => s.type === 'line').forEach(s => {
+    let d = ''; P.forEach((p, i) => { const v = p[s.key]; if (v == null) return; d += (d ? 'L' : 'M') + (xs(i) + bw / 2) + ',' + y(v); });
+    g += `<path d="${d}" fill="none" stroke="${css(s.color)}" stroke-width="2" ${s.dash ? 'stroke-dasharray="5 4"' : ''} stroke-linejoin="round"/>`;
+  });
+  if (D.now_index != null) g += `<line x1="${xs(D.now_index)}" x2="${xs(D.now_index)}" y1="${top}" y2="${top+ph}" stroke="${css('--now')}" stroke-width="1" stroke-dasharray="2 3"/>` + (title === D.first_title ? `<text x="${xs(D.now_index)+4}" y="${top+10}" style="fill:${css('--text-secondary')}">zdaj</text>` : '');
+  g += `<line class="cross" x1="0" x2="0" y1="${top}" y2="${top+ph}" stroke="${css('--axis')}" stroke-width="1" visibility="hidden"/>`;
+  g += `<rect x="${L}" y="0" width="${PW}" height="${h}" fill="transparent"/></svg>`;
+  box.insertAdjacentHTML('beforeend', g);
+  document.getElementById('charts').appendChild(box);
+  return box.querySelector('svg');
+}
+function niceStep(raw) { const p = Math.pow(10, Math.floor(Math.log10(raw))); const m = raw / p; return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p; }
+const s_fixed = { 'Napolnjenost HEE [%]': [0, 100] };
+D.first_title = 'Moč [kW] – pozitivno polnjenje, negativno praznjenje';
+const power = [
+  {key:'charge', name:'polnjenje HEE', type:'bar', color:'--s1'},
+  {key:'discharge', name:'praznjenje HEE', type:'bar', color:'--s2'},
+  {key:'pv', name:'SE Helium', type:'line', color:'--s3'},
+  {key:'load', name:'poraba objekta', type:'line', color:'--s4'},
+];
+if (P.some(p => p.actual != null)) power.push({key:'actual', name:'HEE dejansko', type:'line', color:'--s5', dash:true});
+const svgs = [
+  panel(D.first_title, 300, power, v => fmt(v), 'kW', true),
+  panel('Napolnjenost HEE [%]', 150, [{key:'soc', name:'SOC', type:'line', color:'--s1'}], v => fmt(v) + ' %', '%', false),
+  D.javno ? panel('Cena [c/kWh]', 170, [{key:'spot', name:'borzna cena SI (spot)', type:'line', color:'--s1'}], v => fmt(v, 0), 'c', false)
+          : panel('Cena [c/kWh]', 170, [{key:'buy', name:'nakup (spot × 1,05)', type:'line', color:'--s1'}, {key:'sell', name:'prodaja v omrežje (spot × 0,90)', type:'line', color:'--s2'}], v => fmt(v, 0), 'c', false),
+];
+const tip = document.getElementById('tip');
+svgs.forEach(svg => {
+  svg.addEventListener('mousemove', ev => {
+    const r = svg.getBoundingClientRect(); const x = (ev.clientX - r.left) * W / r.width; const i = Math.floor((x - L) / bw);
+    if (i < 0 || i >= N) { hide(); return; }
+    const p = P[i];
+    svgs.forEach(s => { const c = s.querySelector('.cross'); c.setAttribute('x1', xs(i) + bw / 2); c.setAttribute('x2', xs(i) + bw / 2); c.setAttribute('visibility', 'visible'); });
+    tip.innerHTML = `<b>${p.t}</b><br>HEE: ${fmt(p.battery)} kW${p.actual!=null?` · dejansko ${fmt(p.actual)} kW`:''}<br>SOC: ${fmt(p.soc,1)} %<br>SE Helium: ${fmt(p.pv)} kW · poraba: ${fmt(p.load)} kW<br>uvoz ${fmt(p.import)} kW · izvoz ${fmt(p.export)} kW<br>${D.javno ? `spot ${fmt(p.spot,1)} c/kWh` : `nakup ${fmt(p.buy,1)} · prodaja ${fmt(p.sell,1)} c/kWh<br>prihodek Helium: ${fmt(p.cash,2)} €`}${p.note?'<br>'+p.note:''}`;
+    tip.style.display = 'block'; tip.style.left = Math.min(ev.clientX + 14, innerWidth - 260) + 'px'; tip.style.top = (ev.clientY + 14) + 'px';
+  });
+  svg.addEventListener('mouseleave', hide);
+});
+function hide() { tip.style.display = 'none'; svgs.forEach(s => s.querySelector('.cross').setAttribute('visibility', 'hidden')); }
+const cols = [['t','čas'],['battery','HEE kW'],['soc','SOC %'],['pv','SE Helium kW'],['load','poraba kW'],['import','uvoz kW'],['export','izvoz kW']].concat(
+  D.javno ? [['spot','spot c/kWh']] : [['buy','nakup c/kWh'],['sell','prodaja c/kWh'],['cash','prihodek €']]);
+document.getElementById('tbl').innerHTML = '<table><tr>' + cols.map(c => `<th>${c[1]}</th>`).join('') + '</tr>' + P.map(p => '<tr>' + cols.map(c => `<td>${c[0]==='t'?p.t:fmt(p[c[0]], ['cash','buy','sell','soc','spot'].includes(c[0])?1:0)}</td>`).join('') + '</tr>').join('') + '</table>';
+</script>
+</body>
+</html>
